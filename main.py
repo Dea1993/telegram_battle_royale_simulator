@@ -41,7 +41,8 @@ class BrSimArena():
 
 def init_arena():
   players= [{'name': 'Crystal'}, {'name': 'Andrea'}]
-  weapons= [{_wsyms.KNIFE['name']: 1}]
+  w= _wsyms.KNIFE
+  weapons= [{_wsyms.WEAPONS[w]['name']: 1}]
   return BrSimArena(players, weapons)
 
 
