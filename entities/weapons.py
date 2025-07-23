@@ -1,7 +1,7 @@
 import random as _random
 from entities import weapon_syms as _syms
 
-class BrSimPlayer():
+class BrSimWeapon():
 
   def __init__(self, wtype):
     self.weapon= _syms.WEAPONS[wtype]
