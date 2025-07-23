@@ -43,7 +43,7 @@ async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def add_player(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
   name= " ".join(context.args)
-  print(f'sto aggiungendo il giocatore {player} all\'arena')
+  print(f'sto aggiungendo il giocatore {name} all\'arena')
   _brsim.BrSimArena
   Arena= context.application.bot_data['arena']
   Arena.add_player(name)
