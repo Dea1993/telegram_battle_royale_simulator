@@ -19,8 +19,8 @@ async def bot_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
   chat_id = update.effective_chat.id
   print(f'{chat_id}: Sto costruendo il mondo di gioco...')
   Arena= _brsim.init_arena()
-  players= Arena.players
-  weapons= Arena.weapons
+  players= Arena.get_players()
+  weapons= Arena.get_weapons()
   print(f'Ecco il mondo di gioco, questi sono i giocatori: {players}')
   print(f'Ecco le armi disponibili nel mondo: {weapons}')
 
@@ -48,6 +48,7 @@ async def add_player(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
   Arena= context.application.bot_data['arena']
   Arena.add_player(player)
   print(f'Giocatori: {Arena.get_players()}')
+  print(f'Ecco il mondo di gioco, questi sono i giocatori: {Arena.get_players()}')
 
 
 def main():
