@@ -6,6 +6,7 @@ class BrSimArena():
 
   # players = [{'name': name, 'inventory': default_inventory, other_stats}]
   # weapons = [{WEAPON.KNIFE: quantity}, etc...] # this is the whole quantity of the items available on the world
+  # test
 
   def __init__(self, players, weapons):
     self.day= 1
