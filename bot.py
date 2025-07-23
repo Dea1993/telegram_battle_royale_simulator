@@ -48,7 +48,7 @@ async def add_player(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
   Arena= context.application.bot_data['arena']
   Arena.add_player(name)
   print(f'Giocatori: {Arena.get_players()}')
-  print(f'Ecco il mondo di gioco, questi sono i giocatori: {Arena.get_players()}')
+  await update.message.reply_text(f'Ecco i giocatori presenti nel mondo do gioco: \n{Arena.get_players()}')
 
 
 def main():
