@@ -1,0 +1,9 @@
+TOKEN = "7670066927:AAG8jI5n9NcyxPksYky7LPYqA08BThs07c4"
+
+START_MSG= """Benvenuto nel crudele mondo di Battle Royal Simulator,
+La tua avventura e quella dei tuoi compagni inizia qui.
+Questo Bot simula Hunger Games,
+Tu e i tuoi compagni, sarete catapultati in questo mondo,
+ma solo 1 di voi riuscira' a salvarsi.
+Uccidi o sarai tu ad essere ucciso
+"""
