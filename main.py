@@ -3,7 +3,7 @@ from entities import weapon_syms as _wsyms
 from entities import arena as _arena
 
 def init_arena():
-  players= [{'name': 'Crystal'}, {'name': 'Andrea'}]
+  players= [{'name': 'Crystal'}, {'name': 'Andrea'}, {'name': 'giampi'}]
   w= _wsyms.KNIFE
   #weapons= [{_wsyms.WEAPONS[w]['name' ]: 1}]
   weapons= [{w: 1}]

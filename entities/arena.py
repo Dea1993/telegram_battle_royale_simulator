@@ -1,6 +1,7 @@
 from entities import player as _player
 from entities import weapons as _weapons
 from entities import weapon_syms as _wsyms
+from entities import event_picker as _events
 
 class BrSimArena():
 
@@ -11,6 +12,7 @@ class BrSimArena():
     self.day= 1
     self.players= [_player.BrSimPlayer(p['name'], p.get('inventory')) for p in players]
     self.weapons= []
+    self.eventClass = _events.ArenaEventPicker(self.players)
     for weapon in weapons:
       for wtype, quantity in weapon.items():
         for i in range(quantity): self.weapons.append(_weapons.BrSimWeapon(wtype))
