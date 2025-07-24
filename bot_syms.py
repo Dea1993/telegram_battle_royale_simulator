@@ -1,4 +1,6 @@
-TOKEN = "7670066927:AAG8jI5n9NcyxPksYky7LPYqA08BThs07c4"
+from local_settings import TOKEN as _token
+
+TOKEN= _token
 
 START_MSG= """Benvenuto nel crudele mondo di Battle Royal Simulator,
 La tua avventura e quella dei tuoi compagni inizia qui.
