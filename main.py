@@ -1,4 +1,5 @@
 import random as _random
+from entities import weapon_syms as _wsyms
 from entities import arena as _arena
 
 def init_arena():
@@ -17,7 +18,7 @@ def local_debug():
   Arena= init_arena()
   print(f'Players: {Arena.get_players()}')
   print(f'Weapons: {Arena.get_weapons()}')
-  while (len(Arena.get_alive_players()) > 1)
+  while (len(Arena.get_alive_players()) > 1):
     #Start a day
     run_events(Arena)
 
