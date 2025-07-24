@@ -15,9 +15,10 @@ def init_debug():
         'name': 'Zephyr',
         }
     ]
-  w= _wsyms.KNIFE
-  #weapons= [{_wsyms.WEAPONS[w]['name' ]: 1}]
-  weapons= [{w: 1}]
+  #w= _wsyms.KNIFE
+  ##weapons= [{_wsyms.WEAPONS[w]['name' ]: 1}]
+  #weapons= [{w: 1}]
+  weapons= []
 
   Arena= _main.init_arena(players, weapons)
   print(f'Players: {Arena.get_players()}')
@@ -33,6 +34,9 @@ def init_debug():
     Arena.next_day()
     _time.sleep(0.3)
     #End of day
+
+  last_player= Arena.get_alive_players()[0]
+  print(f'{last_player.get_name()} sopravvive e vince dopo {Arena.day} lunghi Giorni, conquistando l\'amore eterno di Guarino')
 
 if __name__ == '__main__':
   init_debug()

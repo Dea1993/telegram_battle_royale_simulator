@@ -4,7 +4,7 @@ import uuid as _uuid
 class BrSimPlayer():
 
   def __init__(self, name, inventory= None):
-    self.id= str(_uuid.uuid4)
+    self.id= str(_uuid.uuid4())
     self.name= name
     self.health= 1
     self.inventory= inventory or []
@@ -14,6 +14,7 @@ class BrSimPlayer():
     self.kills= 0 # track the number of kills
     self.survived_days= 0 # track the number of the survived days
     self.equipped_weapon= None
+    self.gender= _random.sample(['m', 'f', '-'], 1)[0] # for now get a random gender
 
   ### control methods
 
@@ -22,6 +23,9 @@ class BrSimPlayer():
 
   def get_name(self):
     return self.name
+
+  def get_gender(self):
+    return self.gender
 
   def get_inventory(self):
     return self.inventory
@@ -49,6 +53,7 @@ class BrSimPlayer():
     return {
         'id': self.get_id(),
         'name': self.get_name(),
+        'gender': self.get_gender(),
         'inventory': self.get_inventory(),
         'inventory_weight': self.get_inventory_weight(),
         'health': self.get_health(),
@@ -84,20 +89,36 @@ class BrSimPlayer():
     if self.health > 0: return self.get_health()
 
     self.health = 0
-    print('Guarino, perdonami se sono morto x.x')
+    if self.get_gender() == 'm':
+      print(f'[{self.get_name()}]: Guarino, perdonami se sono morto x.x')
+    elif self.get_gender() == 'f':
+      print(f'[{self.get_name()}]: Guarino, perdonami se sono morta x.x')
+    else:
+      print(f'[{self.get_name()}]: Guarino, perdonami se sono mort* x.x')
     return damage
 
   def attack(self, target):
     self._equip_weapon()
     if target.dodge():
-      print('Ehhhh voleviiii!!! sei lentoo!')
+      if target.get_gender() == 'm':
+        print(f'Ehhhh voleviiii!!! sei lentoo! {target.get_name()} schiva il colpo di {self.get_name()}')
+      elif target.get_gender() == 'f':
+        print(f'Ehhhh voleviiii!!! sei lentaa! {target.get_name()} schiva il colpo di {self.get_name()}')
+      else:
+        print(f'Ehhhh voleviiii!!! sei lent##! {target.get_name()} schiva il colpo di {self.get_name()}')
       return 0
     target.accuses_damage(self.damage)
+    print(f'{self.get_name()} Colpisce {target.get_name()} in nome di Guarino')
     return self.damage
 
   def get_item(self, item):
     if self.get_inventory_weight() + item.get_weight() >= self.get_max_weight():
-      print('Sono sovraccarico, non posso prendere questo oggetto')
+      if self.get_gender() == 'm':
+        print(f'Sono sovraccarico, {self.get_name} non puo\' prendere questo oggetto')
+      elif self.get_gender() == 'f':
+        print(f'Sono sovraccarica, {self.get_name} non puo\' prendere questo oggetto')
+      else:
+        print(f'Sono sovraccaric#, {self.get_name} non puo\' prendere questo oggetto')
       return False
     self.inventory.append(item)
 
