@@ -13,7 +13,16 @@ def init_debug():
         },
       {
         'name': 'Zephyr',
-        }
+        },
+      {
+        'name': 'Lyra',
+        },
+      {
+        'name': 'Orion',
+        },
+      {
+        'name': 'Seraphina',
+        },
     ]
   #w= _wsyms.KNIFE
   ##weapons= [{_wsyms.WEAPONS[w]['name' ]: 1}]
