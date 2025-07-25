@@ -101,15 +101,15 @@ class BrSimPlayer():
     self._equip_weapon()
     if target.dodge():
       if target.get_gender() == 'm':
-        print(f'Ehhhh voleviiii!!! sei lentoo! {target.get_name()} schiva il colpo di {self.get_name()}')
+        msg= f'Ehhhh voleviiii!!! sei lentoo! {target.get_name()} schiva il colpo di {self.get_name()}'
       elif target.get_gender() == 'f':
-        print(f'Ehhhh voleviiii!!! sei lentaa! {target.get_name()} schiva il colpo di {self.get_name()}')
+        msg= f'Ehhhh voleviiii!!! sei lentaa! {target.get_name()} schiva il colpo di {self.get_name()}'
       else:
-        print(f'Ehhhh voleviiii!!! sei lent##! {target.get_name()} schiva il colpo di {self.get_name()}')
-      return 0
+        msg= f'Ehhhh voleviiii!!! sei lent##! {target.get_name()} schiva il colpo di {self.get_name()}'
+      return 0, message
     target.accuses_damage(self.damage)
-    print(f'{self.get_name()} Colpisce {target.get_name()} in nome di Guarino')
-    return self.damage
+    msg= f'{self.get_name()} Colpisce {target.get_name()} in nome di Guarino'
+    return self.damage, msg
 
   def get_item(self, item):
     if self.get_inventory_weight() + item.get_weight() >= self.get_max_weight():
