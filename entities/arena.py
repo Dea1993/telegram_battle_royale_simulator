@@ -1,6 +1,7 @@
 from entities import player as _player
 from entities import weapons as _weapons
 from entities import weapon_syms as _wsyms
+from entities import event_picker as _events
 
 class BrSimArena():
 
@@ -11,6 +12,7 @@ class BrSimArena():
     self.day= 1
     self.players= [_player.BrSimPlayer(p['name'], p.get('inventory')) for p in players]
     self.weapons= []
+    self.eventClass = _events.ArenaEventPicker(self.players)
     for weapon in weapons:
       for wtype, quantity in weapon.items():
         for i in range(quantity): self.weapons.append(_weapons.BrSimWeapon(wtype))
@@ -18,10 +20,12 @@ class BrSimArena():
   def next_day(self):
     self.day+= 1
     print(f'Giorno: {self.day}')
-    print(f'Giocatori vivi: {self.get_alive_players()}')
+    alive_players_str= ', '.join([p.get_name() for p in self.get_alive_players()])
+    print(f'Giocatori vivi: {alive_players_str}')
     death_players= self.get_death_players()
     if (death_players):
-      print(f'Giocatori morti: {death_players}')
+      death_players_str= ', '.join([p.get_name() for p in death_players])
+      print(f'Giocatori morti: {death_players_str}')
 
   def get_alive_players(self):
     res= []
