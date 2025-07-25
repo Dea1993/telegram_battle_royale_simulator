@@ -33,7 +33,9 @@ def _debug_data():
 
 def _end_game_debug(alive_players, day):
   last_player= alive_players[0]
-  print(f'{last_player.get_name()} sopravvive e vince dopo {day} lunghi Giorni, conquistando l\'amore eterno di Guarino')
+  msg= f'{last_player.get_name()} sopravvive e vince dopo {day} lunghi Giorni, conquistando l\'amore eterno di Guarino'
+  print(msg)
+  return msg
 
 def play_one_day_debug(Arena):
   alive_players= Arena.get_alive_players()
