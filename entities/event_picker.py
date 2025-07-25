@@ -1,5 +1,5 @@
 from assets.events import EVENTS
-import random
+import random as _random
 
 class ArenaEventPicker():
   def __init__(self, players):
