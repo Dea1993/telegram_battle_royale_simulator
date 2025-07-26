@@ -30,11 +30,18 @@ Feel free to fork the project and make your own Bot
 if you want to fork this project
 remember to create a file
 
-local_settings.py
-with these settings
+`local_settings.py`
+
+on the same folder of
+
+`bot.py`
+
+file
+
+containing
 
 ```
-TOKEN = 'your-token'
+TOKEN = 'your-bot-token'
 
 BOT_PATH= '/the/path/of/the/project'
 
