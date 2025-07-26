@@ -1,9 +1,11 @@
 from local_settings import TOKEN as _token
 from local_settings import BOT_PATH as _bot_path
+from local_settings import BOT_EXEC_CMD as _bot_exec_cmd
 from local_settings import SUPER_USERS as _superusers
 
 TOKEN= _token
 BOT_PATH= _bot_path
+BOT_EXEC_CMD= _bot_exec_cmd
 SUPER_USERS= _superusers
 
 START_MSG= """Benvenuto nel crudele mondo di Battle Royal Simulator,
