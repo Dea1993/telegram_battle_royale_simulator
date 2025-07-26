@@ -15,6 +15,7 @@ class BrSimPlayer():
     self.survived_days= 0 # track the number of the survived days
     self.equipped_weapon= None
     self.gender= _random.sample(['m', 'f', '-'], 1)[0] # for now get a random gender
+    self.reputation= 50 #Like RDR2 the player can be evil(0) or good(100). This should influence the sponsors and internal alliance
 
   ### control methods
 
@@ -48,6 +49,9 @@ class BrSimPlayer():
 
   def get_agility(self):
     return self.agility
+  
+  def get_reputation(self):
+    return self.reputation
 
   def get_data(self):
     return {
@@ -59,6 +63,7 @@ class BrSimPlayer():
         'health': self.get_health(),
         'damage': self.get_damage(),
         'agility': self.get_agility(),
+        'reputation': self.get_reputation(),
         }
 
   def is_alive(self):
