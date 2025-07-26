@@ -6,3 +6,21 @@ You can find the Official Bot here:
 @Brsimgen_Bot - https://t.me/Brsimgen_Bot
 
 Feel free to fork the project and make your own Bot
+
+# Bot Instrictions
+
+1. start a chat with the bot: https://t.me/Brsimgen_Bot
+2. open the bot keyboard
+3. Press button "Init/Restart" to initialize the world
+4. now is time to add players (max players is 70):
+  - you can manually add new players with button "Add Player" then you'll need to insert the player name (or multiple names comma separated)
+  - test 
+5. Now you can start with the game simulation
+  - press "Simulate Day" to make time elapse till the end of the day, and watch what's happend during the day
+  - press "Run Periodically" to make the bot do everything, you only need to insert the periodicity of the scheduler: for example 30
+    now every day will automatically end in 30 seconds
+6. you can always check the game status with the buttons:
+  - Get Players: (see all the players)
+  - Get Alive Players: (list of alive players)
+  - Get Death Players: (list of death players)
+  - Get Ranking Players: (this is the leaderboard, based on number of kills)
