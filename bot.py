@@ -15,6 +15,10 @@ from bot_libs import commands_handling as _bot_commands
 
 async def bot_start(update, context):
   await update.message.reply_text(_botsyms.START_MSG)
+  if 'ask_name' in context.application.bot_data:
+    del(context.application.bot_data['ask_name'])
+  if 'ask_seconds' in context.application.bot_data:
+    del(context.application.bot_data['ask_seconds'])
 
   keyboard = [
       ['Init/Restart'],
