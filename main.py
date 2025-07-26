@@ -1,5 +1,3 @@
-import random as _random
-from entities import weapon_syms as _wsyms
 from entities import arena as _arena
 
 def init_arena(players= None, weapons= None):

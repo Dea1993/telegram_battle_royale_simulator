@@ -6,13 +6,15 @@ def get_winner(Arena):
     context.job.schedule_removal()
     print(f'simulate_day: Loop removed')
   except: pass
-  day= Arena.day
+  msg= f'{winner.get_name_and_stats()} Vince la cruenta battaglia '
+  msg+= f'uccidendo {winner.get_kills()} giocatori '
+  msg+= f'e schivando {winner.get_dodges()} colpi nemici, e vive felice e '
   if winner.player_gender_is_male():
-    msg= f'{winner.get_name_and_stats()} Vince la cruenta battaglia uccidendo {winner.get_kills()} giocatori, e vive felice e contento con Guarino'
+    msg+= 'contento con Guarino'
   elif winner.player_gender_is_female():
-    msg= f'{winner.get_name_and_stats()} Vince la cruenta battaglia uccidendo {winner.get_kills()} giocatori, e vive felice e contenta con Guarino'
+    msg+= 'contenta con Guarino'
   else:
-    msg= f'{winner.get_name_and_stats()} Vince la cruenta battaglia uccidendo {winner.get_kills()} giocatori, e vive felice e content# con Guarino'
+    msg+= 'content# con Guarino'
   return msg
 
 async def simulate_day(context, chat_id):
