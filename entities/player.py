@@ -106,9 +106,9 @@ class BrSimPlayer():
     if self.health > 0: return self.get_health()
 
     self.health = 0
-    if self.get_gender() == 'm':
+    if self.player_gender_is_male():
       print(f'[{self.get_name()}]: Guarino, perdonami se sono morto x.x')
-    elif self.get_gender() == 'f':
+    elif self.player_gender_is_female():
       print(f'[{self.get_name()}]: Guarino, perdonami se sono morta x.x')
     else:
       print(f'[{self.get_name()}]: Guarino, perdonami se sono mort* x.x')
@@ -117,9 +117,9 @@ class BrSimPlayer():
   def attack(self, target):
     self._equip_weapon()
     if target.dodge():
-      if target.get_gender() == 'm':
+      if target.player_gender_is_male():
         msg= f'Ehhhh voleviiii!!! sei lentoo! {target.get_name()} schiva il colpo di {self.get_name()}'
-      elif target.get_gender() == 'f':
+      elif target.player_gender_is_female():
         msg= f'Ehhhh voleviiii!!! sei lentaa! {target.get_name()} schiva il colpo di {self.get_name()}'
       else:
         msg= f'Ehhhh voleviiii!!! sei lent##! {target.get_name()} schiva il colpo di {self.get_name()}'
@@ -131,9 +131,9 @@ class BrSimPlayer():
 
   def get_item(self, item):
     if self.get_inventory_weight() + item.get_weight() >= self.get_max_weight():
-      if self.get_gender() == 'm':
+      if self.player_gender_is_male():
         print(f'Sono sovraccarico, {self.get_name} non puo\' prendere questo oggetto')
-      elif self.get_gender() == 'f':
+      elif self.player_gender_is_female():
         print(f'Sono sovraccarica, {self.get_name} non puo\' prendere questo oggetto')
       else:
         print(f'Sono sovraccaric#, {self.get_name} non puo\' prendere questo oggetto')
