@@ -32,6 +32,7 @@ remember to create a file
 
 local_settings.py
 with these settings
+
 `TOKEN = 'your-token'
 
 BOT_PATH= 'the/path/of/the/project'
