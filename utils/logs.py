@@ -1,7 +1,7 @@
 import logging as _logging
 
 logger = _logging.getLogger(__name__)
-_logging.basicConfig(filename= 'battle_royale.log', encoding= 'utf-8', level= _logging.INFO)
+_logging.basicConfig(filename= 'battle_royale.log', encoding= 'utf-8', format='%(asctime)s - %(levelname)s - %(message)s', level= _logging.INFO)
 
 def log_debug(txt):
   logger.debug(txt)
