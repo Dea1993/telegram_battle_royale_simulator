@@ -1,7 +1,6 @@
 from entities import player as _player
-from entities import weapons as _weapons
-from entities import weapon_syms as _wsyms
 from entities import event_picker as _events
+from entities.items import weapons as _weapons
 
 class BrSimArena():
 

@@ -1,10 +1,11 @@
 import random as _random
-from entities import weapon_syms as _syms
+from entities.items import item as _item
+from entities.items import weapon_syms as _syms
 
-class BrSimWeapon():
+class BrSimWeapon(_item.BrSimItem):
 
-  def __init__(self, wtype):
-    self.weapon= _syms.WEAPONS[wtype]
+  def __init__(self, wtype= None):
+    self.weapon= _syms.WEAPONS[wtype or _random.randint(1,2)]
     self.name= self.weapon['name']
     self.damage= self.weapon['damage']
     self.weight= self.weapon['weight']

@@ -1,7 +1,6 @@
 import time as _time
 import random as _rand
 import main as _main
-from entities import weapon_syms as _wsyms
 
 def _debug_data():
   players= [
