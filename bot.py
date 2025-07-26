@@ -89,7 +89,6 @@ async def bot_commands(update, context):
     seconds= max(1, text)
     return await _bot_repeat.start_loop_game(update, context, seconds)
 
-
   print(f'bot_command: {chat_id} sent this text: {text}')
   await update.message.reply_text(_botsyms.WIP_MSG)
 
