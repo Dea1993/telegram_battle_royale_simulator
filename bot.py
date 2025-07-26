@@ -77,7 +77,7 @@ async def bot_commands(update, context):
       await _bot_player.add_random_players(update, context, colors_names= True)
 
     Arena= context.application.bot_data['arena']
-    players= [p.get_name() for p in Arena.get_players()]
+    players= [p.get_name_and_stats() for p in Arena.get_players()]
     players_str= '\n'.join(players)
     return await update.message.reply_text(f'Ecco i {len(players)} giocatori presenti nel mondo do gioco: \n{players_str}')
 
