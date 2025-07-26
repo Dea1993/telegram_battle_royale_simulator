@@ -43,7 +43,7 @@ async def show_logs(update, context):
   try:
     game_log= _os.path.expanduser(f'{_botsyms.BOT_PATH}/{_log.get_log_name()}')
     with open(game_log, 'r') as _log_file:
-      lines= _log_file.readlines()[-30:]
+      lines= _log_file.readlines()[-20:]
       log_content= '\n'.join(lines)
       await update.message.reply_text(f"Contenuto del log:\n{log_content}")
   except Exception as e:
