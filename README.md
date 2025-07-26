@@ -29,11 +29,17 @@ Feel free to fork the project and make your own Bot
 
 if you want to fork this project
 remember to create a file
+
 local_settings.py
+
 with these settings
+
 TOKEN = '<your-token>'
+
 BOT_PATH= '<the path of the project>'
+
 BOT_EXEC_CMD= '<the way you start the python bot>'
+
 SUPER_USERS= [
     <your chat id>,
     ]
