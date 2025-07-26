@@ -71,7 +71,7 @@ class BrSimArena():
   def get_players(self):
     res= []
     for p in self.players:
-      res.append(p.get_data())
+      res.append({'id': p.get_id(), 'name': p.get_name()})
     return res
 
   def get_weapons(self):

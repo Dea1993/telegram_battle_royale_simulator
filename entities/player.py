@@ -106,7 +106,7 @@ class BrSimPlayer():
         msg= f'Ehhhh voleviiii!!! sei lentaa! {target.get_name()} schiva il colpo di {self.get_name()}'
       else:
         msg= f'Ehhhh voleviiii!!! sei lent##! {target.get_name()} schiva il colpo di {self.get_name()}'
-      return 0, message
+      return 0, msg
     target.accuses_damage(self.damage)
     msg= f'{self.get_name()} Colpisce {target.get_name()} in nome di Guarino'
     return self.damage, msg
