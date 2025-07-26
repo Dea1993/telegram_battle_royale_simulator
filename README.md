@@ -1,4 +1,4 @@
-# battle_royale_sim
+# Battle Royale Simulator (Hunger Games)
 
 Hunger Games Simulator for telegram.
 
