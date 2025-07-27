@@ -1,6 +1,7 @@
 import os as _os
 import logging as _logging
 from datetime import datetime as _dt
+from bot_libs import syms as _bot_syms
 
 logger= _logging.getLogger(__name__)
 file_handler= None
@@ -13,7 +14,8 @@ def get_log_name():
   day= now.day
   if day < 10: day= f'0{day}'
   fname= f'battle_royale-{now.year}{month}{day}.log'
-  return fname
+
+  return _os.path.join(_bot_syms.LOG_PATH, fname)
 
 def _create_file_handler():
   current_log_file = get_log_name()
