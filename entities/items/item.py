@@ -23,3 +23,7 @@ class BrSimItem():
 
   def get_item_coordinates(self):
     return self.coord_x, self.coord_y
+
+  def set_item_coordinates(self, x, y):
+    self.coord_x= x
+    self.coord_y= y
