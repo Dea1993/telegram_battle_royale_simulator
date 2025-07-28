@@ -5,7 +5,8 @@ from bot_libs import syms as _bot_syms
 async def add_player(update, context, chat_id, name):
   _log.log_info(f'add_player: {chat_id} - {name}')
   Arena= context.application.bot_data['arena']
-  if len(Arena.get_players()) >= 70: return # prevent message too long error
+  #if len(Arena.get_players()) >= 70: return # prevent message too long error
+  if len(Arena.get_players()) >= 20: return # maybe this should depend on the map dimension
   Arena.add_player(name)
 
 async def add_random_players(update, context, chat_id, colors_names= False):

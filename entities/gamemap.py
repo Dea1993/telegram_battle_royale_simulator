@@ -54,38 +54,44 @@ class BrSimMap():
       i_coord_x, i_coord_y= item.get_item_coordinates()
       self.game_map[i_coord_y][i_coord_x]= self.item_sym
 
-  def get_map_matrix(self):
-    return self.game_map
-
-  def get_renderized_map(self):
-    res= ''
-    game_map= self.get_map_matrix()
-    for y in game_map:
-      for x in y:
-        res+= x
-      res+= '\n'
-    return res
-
-  def init_players_coordinates(self):
-    # XXX init random player.coord_x and player.coord_y (of course not already used coords)
-    # parse all self.players and define random coordinates (player.coord_x, and player.coord_y)
-    for player in self.players:
+  def _set_coordinates(self, target):
       x= _random.randint(1, self.world_width -2) # -2 because 1 cell is occupied by the mountain
       y= _random.randint(1, self.world_height -2)
       while self.get_map_matrix()[y][x] != self.field_sym:
         print('init_players_coordinates: collision, regenerate coordinates')
         x= _random.randint(1, self.world_width -2)
         y= _random.randint(1, self.world_height -2)
-      player.set_player_coordinates(x, y)
+      target.set_player_coordinates(x, y)
+
+  def init_players_coordinates(self):
+    # XXX init random player.coord_x and player.coord_y (of course not already used coords)
+    # parse all self.players and define random coordinates (player.coord_x, and player.coord_y)
+    for player in self.players:
+      self._set_coordinates(target)
 
   def init_items_coordinates(self):
     # XXX init random item.coord_x and item.coord_y (of course not already used coords)
     # parse all self.items and define random coordinates (item.coord_x, and item.coord_y)
     for item in self.items:
-      x= _random.randint(1, self.world_width -2) # -2 because 1 cell is occupied by the mountain
-      y= _random.randint(1, self.world_height -2)
-      while self.get_map_matrix()[y][x] != self.field_sym:
-        print('init_items_coordinates: collision, regenerate coordinates')
-        x= _random.randint(1, self.world_width -2)
-        y= _random.randint(1, self.world_height -2)
-      item.set_item_coordinates(x, y)
+      self._set_coordinates(item)
+
+  def add_player_to_map(self, player):
+    self.players.append(player)
+    self._set_coordinates(player)
+
+  def add_item_to_map(self, item):
+    self.items.append(item)
+    self._set_coordinates(item)
+
+  def get_map_matrix(self):
+    return self.game_map
+
+  def get_renderized_map(self):
+    res= ''
+    self.populate_map()
+    game_map= self.get_map_matrix()
+    for y in game_map:
+      for x in y:
+        res+= x
+      res+= '\n'
+    return res
