@@ -75,3 +75,40 @@ COLORS_NAMES= [
     "Pearl", "Pumpkin", "Navy", "Ultramarine", "Sapphire", "Desert", "Cherry",
     "Tulip",
 ]
+
+
+MAP_UTF8_FIELD= '🟩'
+MAP_UTF8_MOUNTAIN= '⛰️'
+MAP_UTF8_PLAYER_MALE= '👨'
+MAP_UTF8_PLAYER_FEMALE= '👧🏻'
+MAP_UTF8_PLAYER_NONBINARY= '⚧️'
+MAP_UTF8_DEATH_PLAYER= '💀'
+MAP_UTF8_ITEM= '📦'
+
+MAP_UTF8_LEGEND= f"""*Legenda*:
+\- *{MAP_UTF8_FIELD}*: Cella *libera* per muoversi
+\- *{MAP_UTF8_MOUNTAIN}*: Bordo della mappa, *non raggiungibile*
+\- *{MAP_UTF8_PLAYER_MALE}*: Posizione di un *giocatore Maschio*
+\- *{MAP_UTF8_PLAYER_FEMALE}*: Posizione di una *giocatorice Femmina*
+\- *{MAP_UTF8_PLAYER_NONBINARY}*: Posizione di un *giocatore non binario*
+\- *{MAP_UTF8_DEATH_PLAYER}*: Posizione di un *giocatore morto*
+\- *{MAP_UTF8_ITEM}*: Posizione di un *oggetto* \(non ancora implementato\)
+"""
+
+MAP_IMAGE_FIELD= (0, 255, 0) # green
+MAP_IMAGE_MOUNTAIN= (0, 0, 0) # black
+MAP_IMAGE_PLAYER_MALE= (0, 0, 255) # blue
+MAP_IMAGE_PLAYER_FEMALE= (255, 0, 0) # red
+MAP_IMAGE_PLAYER_NONBINARY= (255, 255, 0) # yellow
+MAP_IMAGE_DEATH_PLAYER= (160, 160, 160) # grey
+MAP_IMAGE_ITEM= (255, 255, 255) # white
+
+MAP_IMAGE_LEGEND= """*Legenda*:
+\- *Verde*: Cella *libera* per muoversi
+\- *Nero*: Bordo della mappa, *non raggiungibile*
+\- *Blue*: Posizione di un *giocatore Maschio*
+\- *Rosso*: Posizione di una *giocatorice Femmina*
+\- *Giallo*: Posizione di un *giocatore non binario*
+\- *Grigio*: Posizione di un *giocatore morto*
+\- *Bianco*: Posizione di un *oggetto* \(non ancora implementato\)
+"""
