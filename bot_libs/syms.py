@@ -103,7 +103,7 @@ MAP_IMAGE_PLAYER_NONBINARY= (255, 255, 0) # yellow
 MAP_IMAGE_DEATH_PLAYER= (160, 160, 160) # grey
 MAP_IMAGE_ITEM= (255, 255, 255) # white
 
-MAP_IMAGE_LEGEND= """*Legenda*:
+MAP_IMAGE_LEGEND= r"""*Legenda*:
 \- *Verde*: Cella *libera* per muoversi
 \- *Nero*: Bordo della mappa, *non raggiungibile*
 \- *Blue*: Posizione di un *giocatore Maschio*
