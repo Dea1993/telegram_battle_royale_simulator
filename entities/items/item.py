@@ -1,7 +1,8 @@
 import random as _random
 
 class BrSimItem():
-  
+
+  # test 
   def __init__(self):
     self.coord_x= 0
     self.coord_y= 0
