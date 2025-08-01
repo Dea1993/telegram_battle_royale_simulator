@@ -5,6 +5,7 @@ from entities import resource as _resource
 class BrSimPlayer(_resource.BrSimResource):
 
   def __init__(self, name, inventory= None):
+    super()
     self.id= str(_uuid.uuid4())
     self.name= name
     self.stats= ''
