@@ -59,7 +59,7 @@ def _random_action(Arena, Player_one):
     Player_one.move(x, y)
     Map.init_map_matrix()
     print(Map.get_renderized_map())
-    msg= f'{Player_one.get_name()} Si muove a: {direction}'
+    msg= f'{Player_one.get_name()} Si muove verso »»» {direction}'
 
   return msg
 
