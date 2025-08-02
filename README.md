@@ -7,7 +7,7 @@ You can find the Official Bot here:
 
 Feel free to fork the project and make your own Bot
 
-# Bot Instrictions
+# Bot Instructions (Telegram)
 
 1. start a chat with the bot: https://t.me/Brsimgen_Bot
 2. open the bot keyboard
@@ -24,6 +24,13 @@ Feel free to fork the project and make your own Bot
   - Get Alive Players: (list of alive players)
   - Get Death Players: (list of death players)
   - Get Ranking Players: (this is the leaderboard, based on number of kills)
+  - Show Map UTF8 or Show Map Image (show Players/Items position on the map)
+
+# Bot Instructions (CLI)
+
+1. open a python shell
+2. `import debug`
+3. `debug.init_debug_simulation()`
 
 # Fork Instructions
 
@@ -44,6 +51,8 @@ containing
 TOKEN = 'your-bot-token'
 
 BOT_PATH= '/the/path/of/the/project'
+
+LOG_PATH= '/the/path/where/you/want/put/game/daily/logs'
 
 BOT_EXEC_CMD= 'python3 bot.py' # or any other way you start the bot
 
