@@ -1,6 +1,7 @@
 import random as _random
 import uuid as _uuid
 from entities import resource as _resource
+from utils import logs as _logs
 
 class BrSimPlayer(_resource.BrSimResource):
 
@@ -137,11 +138,11 @@ class BrSimPlayer(_resource.BrSimResource):
 
     self.health= 0
     if self.player_gender_is_male():
-      print(f'[{self.get_name_and_stats()}]: Guarino, perdonami se sono morto x.x')
+      _logs.log_debug(f'[{self.get_name_and_stats()}]: Guarino, perdonami se sono morto x.x')
     elif self.player_gender_is_female():
-      print(f'[{self.get_name_and_stats()}]: Guarino, perdonami se sono morta x.x')
+      _logs.log_debug(f'[{self.get_name_and_stats()}]: Guarino, perdonami se sono morta x.x')
     else:
-      print(f'[{self.get_name_and_stats()}]: Guarino, perdonami se sono mort* x.x')
+      _logs.log_debug(f'[{self.get_name_and_stats()}]: Guarino, perdonami se sono mort* x.x')
     return damage
 
   def attack(self, target):
@@ -166,11 +167,11 @@ class BrSimPlayer(_resource.BrSimResource):
   def get_item(self, item):
     if self.get_inventory_weight() + item.get_weight() >= self.get_max_weight():
       if self.player_gender_is_male():
-        print(f'Sono sovraccarico, {self.get_name_and_stats} non puo\' prendere questo oggetto')
+        _logs.log_debug(f'Sono sovraccarico, {self.get_name_and_stats} non puo\' prendere questo oggetto')
       elif self.player_gender_is_female():
-        print(f'Sono sovraccarica, {self.get_name_and_stats} non puo\' prendere questo oggetto')
+        _logs.log_debug(f'Sono sovraccarica, {self.get_name_and_stats} non puo\' prendere questo oggetto')
       else:
-        print(f'Sono sovraccaric#, {self.get_name_and_stats} non puo\' prendere questo oggetto')
+        _logs.log_debug(f'Sono sovraccaric#, {self.get_name_and_stats} non puo\' prendere questo oggetto')
       return False
     self.inventory.append(item)
 

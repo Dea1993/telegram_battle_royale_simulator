@@ -19,17 +19,16 @@ def get_log_name():
 
 def _create_file_handler():
   global file_handler
-  print('### create file handler')
   current_log_file = get_log_name()
   file_handler = _logging.FileHandler(current_log_file, encoding='utf-8')
   formatter = _logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
   file_handler.setFormatter(formatter)
   logger.addHandler(file_handler)
-  logger.setLevel(_logging.INFO)
+  #logger.setLevel(_logging.INFO)
+  logger.setLevel(_logging.DEBUG)
   return file_handler
 
 def _setup_logging_file():
-  print('### setup logging')
   current_log_file = get_log_name()
   
   if not file_handler: return _create_file_handler()
@@ -40,6 +39,7 @@ def _setup_logging_file():
   _create_file_handler()
 
 def log_debug(txt):
+  print(txt)
   _setup_logging_file()
   logger.debug(txt)
 

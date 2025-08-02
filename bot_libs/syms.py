@@ -1,4 +1,5 @@
 import os as _os
+from utils import logs as _logs
 
 _MISSING_LOCAL_SETTINGS= """
 =============== ERROR ===============
@@ -20,7 +21,7 @@ _MISSING_LOCAL_SETTINGS= """
 try:
   from local_settings import TOKEN as _token
   TOKEN= _token
-except: print(_MISSING_LOCAL_SETTINGS)
+except: _logs.log_debug(_MISSING_LOCAL_SETTINGS)
 try:
   from local_settings import BOT_PATH as _bot_path
   BOT_PATH= _os.path.expanduser(_bot_path)
@@ -86,13 +87,13 @@ MAP_UTF8_DEATH_PLAYER= '💀'
 MAP_UTF8_ITEM= '📦'
 
 MAP_UTF8_LEGEND= f"""*Legenda*:
-\- *{MAP_UTF8_FIELD}*: Cella *libera* per muoversi
-\- *{MAP_UTF8_MOUNTAIN}*: Bordo della mappa, *non raggiungibile*
-\- *{MAP_UTF8_PLAYER_MALE}*: Posizione di un *giocatore Maschio*
-\- *{MAP_UTF8_PLAYER_FEMALE}*: Posizione di una *giocatorice Femmina*
-\- *{MAP_UTF8_PLAYER_NONBINARY}*: Posizione di un *giocatore non binario*
-\- *{MAP_UTF8_DEATH_PLAYER}*: Posizione di un *giocatore morto*
-\- *{MAP_UTF8_ITEM}*: Posizione di un *oggetto* \(non ancora implementato\)
+- *{MAP_UTF8_FIELD}*: Cella *libera* per muoversi
+- *{MAP_UTF8_MOUNTAIN}*: Bordo della mappa, *non raggiungibile*
+- *{MAP_UTF8_PLAYER_MALE}*: Posizione di un *giocatore Maschio*
+- *{MAP_UTF8_PLAYER_FEMALE}*: Posizione di una *giocatorice Femmina*
+- *{MAP_UTF8_PLAYER_NONBINARY}*: Posizione di un *giocatore non binario*
+- *{MAP_UTF8_DEATH_PLAYER}*: Posizione di un *giocatore morto*
+- *{MAP_UTF8_ITEM}*: Posizione di un *oggetto* (non ancora implementato)
 """
 
 MAP_IMAGE_FIELD= (0, 255, 0) # green
@@ -104,11 +105,11 @@ MAP_IMAGE_DEATH_PLAYER= (160, 160, 160) # grey
 MAP_IMAGE_ITEM= (255, 255, 255) # white
 
 MAP_IMAGE_LEGEND= r"""*Legenda*:
-\- *Verde*: Cella *libera* per muoversi
-\- *Nero*: Bordo della mappa, *non raggiungibile*
-\- *Blue*: Posizione di un *giocatore Maschio*
-\- *Rosso*: Posizione di una *giocatorice Femmina*
-\- *Giallo*: Posizione di un *giocatore non binario*
-\- *Grigio*: Posizione di un *giocatore morto*
-\- *Bianco*: Posizione di un *oggetto* \(non ancora implementato\)
+- *Verde*: Cella *libera* per muoversi
+- *Nero*: Bordo della mappa, *non raggiungibile*
+- *Blue*: Posizione di un *giocatore Maschio*
+- *Rosso*: Posizione di una *giocatorice Femmina*
+- *Giallo*: Posizione di un *giocatore non binario*
+- *Grigio*: Posizione di un *giocatore morto*
+- *Bianco*: Posizione di un *oggetto* (non ancora implementato)
 """
