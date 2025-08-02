@@ -13,8 +13,8 @@ class BrSimMap():
   def __init__(self, players= None, items= None):
     self.players= players or []
     self.items= items or []
-    self.world_width= 5 #seems a reasonable width for smartphones larger maps would go on a new line
-    self.world_height= 5
+    self.world_width= 10 #seems a reasonable width for smartphones larger maps would go on a new line
+    self.world_height= 10
     self.game_map= []
     self.field_sym= _bot_syms.MAP_UTF8_FIELD
     self.player_male_sym= _bot_syms.MAP_UTF8_PLAYER_MALE
