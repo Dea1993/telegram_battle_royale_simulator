@@ -7,6 +7,8 @@ You can find the Official Bot here:
 
 Feel free to fork the project and make your own Bot
 
+This game is inspired to this Hunger Games Simulator: https://brantsteele.net/hungergames/reaping.php
+
 # Bot Instructions (Telegram)
 
 1. start a chat with the bot: https://t.me/Brsimgen_Bot
