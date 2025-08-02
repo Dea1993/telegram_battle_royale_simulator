@@ -126,12 +126,12 @@ class BrSimMap():
       x= coord_x + shift
       if x < 0 or x >= self.world_width -1: continue
       resource= self.get_map_matrix()[coord_y][x]
-      if resource and resource.is_player(): attackable_players.append(resource)
+      if resource and resource.is_player() and resource.is_alive(): attackable_players.append(resource)
     for shift in [-1, 1]:
       y= coord_y + shift
       if y < 0 or y >= self.world_height -1: continue
       resource= self.get_map_matrix()[y][coord_x]
-      if resource and resource.is_player(): attackable_players.append(resource)
+      if resource and resource.is_player() and resource.is_alive(): attackable_players.append(resource)
 
     return attackable_players
 

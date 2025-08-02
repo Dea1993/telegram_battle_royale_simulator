@@ -23,16 +23,19 @@ def _random_action(Arena, Player_one):
       1: 'attack',
       2: 'move',
       }
-  action= _rand.randint(1, len(_RANDOM_ACTIONS))
+  Map= Arena.get_map()
+  avail_actions= Map.get_player_available_actions(Player_one)
+  print(f'{Player_one.get_name()}:{Player_one.get_coordinates()}, avail_actions: {avail_actions}')
   msg= ''
-  if action == 1:
+  if 1 in avail_actions:
     # XXX maybe in future this action is available only if you are near to another player
     # so Player_two is no more random, but will be a random near player
-    Player_two= _rand.sample(Arena.get_alive_players(), 1)[0]
-    while Player_one.get_id() == Player_two.get_id():
-      Player_two= _rand.sample(Arena.get_alive_players(), 1)[0]
+    preys= avail_actions[1]
+    Player_two= _rand.sample(preys, 1)[0]
+    while Player_one.get_id() == Player_two.get_id() and not Player_two.is_alive():
+      Player_two= _rand.sample(preys, 1)[0]
     _dmg, msg= Player_one.attack(Player_two)
-  elif action == 2:
+  elif 2 in avail_actions:
     Map= Arena.get_map()
     available_movements= Map.get_player_available_directions(Player_one)
     if not available_movements:
