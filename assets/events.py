@@ -9,7 +9,7 @@ EVENTS = [
     'extreme_fail_percentage' : 1,
     'requirements'            : {},
     'weight'                  : 1,
-    'number_of_players'       : 1,
+    'affected_players'        : 1,
   },
   {
     'id' : 'BOMB_EXPLOSION'
@@ -22,6 +22,6 @@ EVENTS = [
     'requirements'            : {
       'weapons' : ['BOMB']
     },
-    'number_of_players'       : 2,
+    'affected_players'       : [2,3,4],
   },
 ]
