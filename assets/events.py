@@ -12,7 +12,7 @@ EVENTS = [
     'affected_players'        : 1,
   },
   {
-    'id' : 'BOMB_EXPLOSION'
+    'id'                      : 'BOMB_EXPLOSION',
     'text'                    : '{Player1} ha attacato {player2}',
     'resolve_text'            : '{Player1} ha causato {effetto_collaterale}',
     'fail_text'               : '{Player1} ha fallito, {player2} è indenne',
