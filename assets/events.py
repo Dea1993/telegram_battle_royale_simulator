@@ -9,7 +9,7 @@ EVENTS = [
     'extreme_fail_percentage' : 1,
     'requirements'            : {},
     'weight'                  : 1,
-    'affected_players'        : 1,
+    'affected_players'        : 1, #NOTE, what is it? to why it could be integer or list?
   },
   {
     'id'                      : 'BOMB_EXPLOSION',
