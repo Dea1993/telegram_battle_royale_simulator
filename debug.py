@@ -91,7 +91,7 @@ def init_debug_simulation():
     _logs.log_debug('#################')
     _time.sleep(0.3)
 
-def init_debug_loop():
+def init_debug_attack_loop():
   Arena= _debug_data()
   while (len(Arena.get_alive_players()) > 1):
     alive_players= Arena.get_alive_players()
@@ -102,6 +102,18 @@ def init_debug_loop():
     #Start a day
     #At 23:59:
     Arena.next_day()
+    _time.sleep(0.3)
+    #End of day
+    Map= Arena.get_map()
+    _logs.log_debug(Map.get_renderized_map())
+
+  last_player= Arena.get_alive_players()[0]
+  _logs.log_debug(f'{last_player.get_name()} sopravvive e vince dopo {Arena.day} lunghi Giorni, conquistando l\'amore eterno di Guarino')
+
+def init_debug_event_loop():
+  Arena= _debug_data()
+  while (len(Arena.get_alive_players()) > 1):
+    Arena.do_random_event()
     _time.sleep(0.3)
     #End of day
 
@@ -116,4 +128,6 @@ def debug_random_map():
   _logs.log_debug(res)
 
 if __name__ == '__main__':
-  init_debug()
+  init_debug_simulation()
+  #init_debug_attack_loop()
+  #init_debug_event_loop()
