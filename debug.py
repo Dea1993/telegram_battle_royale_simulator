@@ -4,13 +4,21 @@ import main as _main
 from utils import logs as _logs
 from bot_libs import syms as _syms
 
+
+def _get_random_items():
+  items= []
+  return items
+
 def _debug_data():
   players= _syms.COLORS_NAMES
-  weapons= []
 
   Arena= _main.init_arena()
   for player in players:
     Arena.add_player(player)
+
+  items= _get_random_items()
+  for item in items:
+    Arena.add_item(item)
   return Arena
 
 def _end_game_debug(alive_players, day):
