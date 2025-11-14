@@ -35,3 +35,5 @@ ITEMS= {
       'range': FAR_RANGE,
       },
     }
+
+ITEMS_LIST= list(ITEMS.keys())
