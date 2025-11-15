@@ -1,33 +1,33 @@
 from entities import player as _player
 from entities import event_picker as _events
 from entities import gamemap as _map
-from entities.items import weapons as _weapons
+from entities.items import item as _items
 from utils import logs as _logs
 
 class BrSimArena():
 
   # players = [{'name': name, 'inventory': default_inventory, other_stats}]
-  # weapons = [{WEAPON.KNIFE: quantity}, etc...] # this is the whole quantity of the items available on the world
+  # items = [{WEAPON.KNIFE: quantity}, etc...] # this is the whole quantity of the items available on the world
 
-  def __init__(self, players= None, weapons= None):
+  def __init__(self, players= None, items= None):
     self.day= 1
     self.players= []
-    self.weapons= []
+    self.items= []
     self.eventClass = _events.ArenaEventPicker(self.players)
     self.init_players(players)
-    self.init_weapons(weapons)
-    self.Map= _map.BrSimMap(self.players, self.weapons)
+    self.init_items(items)
+    self.Map= _map.BrSimMap(self.players, self.items)
 
   def init_players(self, players):
     if not players: return
     for player in players:
       self.add_player(player['name'], player.get('inventory'))
 
-  def init_weapons(self, weapons):
-    if not weapons: return
-    for weapon in weapons:
-      for wtype, quantity in weapon.items():
-        for i in range(quantity): self.weapons.append(_weapons.BrSimWeapon(wtype))
+  def init_items(self, items):
+    if not items: return
+    for item in items:
+      for itype, quantity in item.items():
+        for i in range(quantity): self.items.append(_items.BrSimItem(wrype))
 
   def next_day(self):
     self.day+= 1
@@ -116,19 +116,19 @@ class BrSimArena():
     self.players.append(player)
     self.Map.add_player_to_map(player)
 
-  def add_weapon(self, weapon_type):
-    weapon= _weapons.BrSimWeapon(weapon_type)
-    self.weapons.append(weapon)
-    self.Map.add_item_to_map(item)
+  def add_item(self, item_id):
+    Item= _items.BrSimItem(item_id)
+    self.items.append(Item)
+    self.Map.add_item_to_map(Item)
 
   def get_players(self):
     return self.players
 
-  def get_weapons(self):
+  def get_items(self):
     res= []
-    for w in self.weapons:
+    for i in self.items:
       #XXX implement me
-      res.append(w)
+      res.append(i)
     return res
 
   def get_map(self):

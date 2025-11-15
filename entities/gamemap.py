@@ -6,7 +6,6 @@ from PIL import ImageDraw as _ImageDraw
 from utils import logs as _logs
 from bot_libs import syms as _bot_syms
 from entities import resource as _resource
-from utils import logs as _logs
 
 
 class BrSimMap():
@@ -52,20 +51,18 @@ class BrSimMap():
       #if i == 0 or i == self.world_height - 1: self.game_map.append(mon)
       #else: self.game_map.append(_copy.deepcopy(width))
       self.game_map.append(_copy.deepcopy(width))
-    _logs.log_debug(f'init_map_matrix: {self.game_map}')
+    #_logs.log_debug(f'init_map_matrix: {self.game_map}')
+    _logs.log_debug(f'players: %s'% [(p.get_name(), p.get_coordinates()) for p in self.players])
+    print('##')
+    _logs.log_debug(f'items: %s' % [(p.get_name(), p.get_coordinates()) for p in self.items])
 
   def populate_map(self):
     for player in self.players:
       p_coord_x, p_coord_y= player.get_coordinates()
       self.game_map[p_coord_y][p_coord_x]= player
-      #if not player.is_alive(): self.game_map[p_coord_y][p_coord_x]= self.dead_player_sym
-      #elif player.player_gender_is_male(): self.game_map[p_coord_y][p_coord_x]= self.player_male_sym
-      #elif player.player_gender_is_female(): self.game_map[p_coord_y][p_coord_x]= self.player_female_sym
-      #else: self.game_map[p_coord_y][p_coord_x]= self.player_nonbinary_sym
     for item in self.items:
       i_coord_x, i_coord_y= item.get_coordinates()
-      self.game_map[p_coord_y][p_coord_x]= item
-      #self.game_map[i_coord_y][i_coord_x]= self.item_sym
+      self.game_map[i_coord_y][i_coord_x]= item
 
   def _put_resource_on_map(self, target):
       #x= _random.randint(1, self.world_width -2) # from 1 to width-2 because 1 cell is occupied by the mountain
