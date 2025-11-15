@@ -6,7 +6,7 @@ from utils import logs as _logs
 class BrSimPlayer(_resource.BrSimResource):
 
   def __init__(self, name, inventory= None):
-    super()
+    super().__init__()
     self.id= str(_uuid.uuid4())
     self.name= name
     self.stats= ''
